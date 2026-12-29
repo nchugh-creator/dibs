@@ -1,0 +1,29 @@
+name: Refresh job listings
+
+on:
+  schedule:
+    - cron: '37 13,21 * * *' # twice a day, UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the public lists
+        run: |
+          base=https://raw.githubusercontent.com/SimplifyJobs
+          curl -sfL --retry 3 -o /tmp/interns.json "$base/Summer2027-Internships/dev/.github/scripts/listings.json"
+          curl -sfL --retry 3 -o /tmp/grads.json "$base/New-Grad-Positions/dev/.github/scripts/listings.json"
+      - name: Build jobs.json
+        run: python3 scripts/build_jobs.py /tmp/interns.json /tmp/grads.json public/jobs.json
+      - name: Commit if anything changed
+        run: |
+          git diff --quiet public/jobs.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh job listings" public/jobs.json
+          git push

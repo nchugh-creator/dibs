@@ -1,21 +1,38 @@
-# React + TypeScript + Vite
+# Dibs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dibs helps US college students find internships and new grad roles, track their applications, and ask for referrals.
 
-While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
+- **Matches:** pick from 17 fields, plus place, degree, start term, skills and words to hide.
+- **Swipe or search:** go through a stack of matches, or type what you want in the chat box.
+- **Applications:** move roles from Saved to Offer, with notes and follow-up dates.
+- **Referrals:** open a LinkedIn search for people at the company, write the message, and get a nudge after a week.
 
-## Deploy Your Own
+## Run it
 
-Deploy your own Vite project with Vercel.
+There is no build step.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/vercel/tree/main/examples/vite-react&template=vite-react)
-
-_Live Example: https://vite-react-example.vercel.app_
-
-### Deploying From Your Terminal
-
-You can deploy your new Vite project with a single command from your terminal using [Vercel CLI](https://vercel.com/download):
-
-```shell
-$ vercel deploy
+```sh
+python3 -m http.server 8000 -d public
 ```
+
+Then open http://localhost:8000.
+
+## How it's put together
+
+| Path | What it does |
+| --- | --- |
+| `public/index.html`, `styles.css`, `app.js` | The whole app, in plain HTML, CSS and JavaScript |
+| `public/tracks.js` | Job fields and the title patterns that define them |
+| `public/jobs.json` | Current listings, created by the script below |
+| `scripts/build_jobs.py` | Filters the source lists to US roles from the last 45 days |
+| `.github/workflows/refresh-jobs.yml` | Updates the listings twice a day |
+
+Vercel deploys every push to `main`, including listing updates.
+
+## Data
+
+Listings come from the public [Summer 2027 internships](https://github.com/SimplifyJobs/Summer2027-Internships) and [new grad](https://github.com/SimplifyJobs/New-Grad-Positions) lists by Simplify and the Pitt Computer Science Club. When a new season's repository opens, update its name in the workflow.
+
+Everything a visitor enters stays in their own browser. There are no accounts and no server.
+
+Dibs is an independent student project. It isn't affiliated with LinkedIn, the list maintainers, or the employers listed.
