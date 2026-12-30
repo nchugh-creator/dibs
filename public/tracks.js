@@ -14,6 +14,6 @@ export const TR=[
 ['ux','UX and design','Product and design',/\bux\b|\bui\b|user (experience|research)|product design|interaction design|(web|digital|graphic|experience|application) designer|human factors|visual design/i],
 ['ba','Business and strategy','Product and design',/business (analy|system|operation|develop|process)|consult|strategy|solutions? (engineer|architect|consult|analyst)|operations (analyst|intern)|marketing|growth|supply chain/i],
 ['ee','Electrical and chips','Hardware',/electrical|electronic|\basic\b|\bfpga\b|silicon|\brtl\b|circuit|analog|\bsoc\b|\bvlsi\b|\brf\b|semiconductor|verification|power (system|electronic)|hardware/i],
-['me','Mechanical and aerospace','Hardware',/mechanic|aerospace|thermal|structur|propulsion|manufactur|robotic|industrial engineer|process engineer|quality engineer/i],
+['me','Mechanical and aerospace','Hardware',/mechanic|aerospace|thermal|\bstructur|propulsion|manufactur|robotic|industrial engineer|process engineer|quality engineer/i],
 ['em','Embedded systems','Hardware',/embedded|firmware|controls? |avionics|\bplc\b/i],
 ['qt','Quant and trading','Quant finance',/quant|trading|trader|\brisk\b|financial (analy|engineer)|actuar|portfolio/i]];
