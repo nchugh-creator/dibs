@@ -1,0 +1,12 @@
+name: Contacts test
+on:
+  push:
+    branches: [contacts-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/find_contacts.py public/jobs.json /tmp/contacts.json
