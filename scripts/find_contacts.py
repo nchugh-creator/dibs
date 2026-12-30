@@ -1,8 +1,9 @@
 """Collect recruiting emails that employers published in their own job postings.
 
-Usage: python3 scripts/find_contacts.py public/jobs.json public/contacts.json
+Usage: python3 scripts/find_contacts.py public/jobs.json data/contacts.json
 
-Only reads the public job board APIs of Greenhouse, Lever, Ashby and
+Adds them to jobs.json as "e", and keeps a list of postings already checked.
+Only reads the public job board APIs of Greenhouse, Lever and
 SmartRecruiters. It never guesses an address, and skips inboxes meant for
 something else, such as disability accommodations, privacy or fraud reports.
 """
@@ -87,8 +88,14 @@ def main():
                 checked[j['i']] = sorted({e for e, _ in hits})[:2]
                 for e, ctx in hits:
                     found.setdefault((j['c'], e), ctx)
+    for j in jobs:
+        j.pop('e', None)
+        if checked.get(j['i']):
+            j['e'] = checked[j['i']]
+    with open(sys.argv[1], 'w', encoding='utf-8') as f:
+        f.write('[\n' + ',\n'.join(json.dumps(j, ensure_ascii=False, separators=(',', ':')) for j in jobs) + '\n]\n')
     with open(sys.argv[2], 'w', encoding='utf-8') as f:
-        json.dump(checked, f, separators=(',', ':'), sort_keys=True)
+        f.write('{\n' + ',\n'.join(f'{json.dumps(k)}:{json.dumps(v)}' for k, v in sorted(checked.items())) + '\n}\n')
     print(tally, 'jobs with an email:', sum(1 for v in checked.values() if v))
     for (c, e), ctx in sorted(found.items()):
         print(f'{c} | {e} | {ctx}')

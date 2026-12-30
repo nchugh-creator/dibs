@@ -9,4 +9,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/find_contacts.py public/jobs.json /tmp/contacts.json
+      - run: node scripts/check_function.mjs
+      - run: python3 scripts/find_contacts.py public/jobs.json data/contacts.json && head -c 300 data/contacts.json && grep -c '"e":' public/jobs.json
